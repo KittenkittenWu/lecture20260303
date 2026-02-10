@@ -124,11 +124,12 @@
                     </h3>
 
                     <question-card v-model="form.q1" type="checkbox" :options="options.q1"
-                        question="Q1. 你目前或最近一年內，是否實際參與過以下類型的工作？（可複選）" required></question-card>
-                    <question-card v-model="form.q2" type="checkbox" :options="options.q2"
-                        question="Q2. 在專案或活動進行期間，你實際花最多時間處理哪些事情？（可複選）" required></question-card>
+                        question="Q1. 在你最近參與的專案或活動中，你「最主要」扮演的角色是？（可複選）" required></question-card>
+                    <!-- Q2 is now Radio (Single Choice) -->
+                    <question-card v-model="form.q2" type="radio" :options="options.q2"
+                        question="Q2. 在專案/活動進行期間，以下哪些事情最耗時？" required></question-card>
                     <question-card v-model="form.q3" type="checkbox" :options="options.q3"
-                        question="Q3. 在專案或活動「開始前」或「結束後」，你通常需要處理哪些額外工作？（可複選）" required></question-card>
+                        question="Q3. 在專案或活動「開始前」或「結束後」，你實際需要親自處理或負責追蹤哪些額外工作？（可複選）" required></question-card>
                 </div>
 
                 <!-- Section 2: Coping Strategies -->
@@ -290,7 +291,7 @@
                 >
                     <div class="flex items-center h-5 mt-0.5">
                         <div 
-                            class="w-5 h-5 rounded border border-gray-300 flex items-center justify-center transition-all"
+                            class="w-5 h-5 border border-gray-300 flex items-center justify-center transition-all"
                             :class="{
                                 'bg-morandi-primary border-morandi-primary': isSelected(opt),
                                 'rounded-full': type === 'radio',
@@ -320,7 +321,7 @@
                 // Form Data State
                 const form = reactive({
                     q1: [],
-                    q2: [],
+                    q2: '', // Changed to String for Radio Button
                     q3: [],
                     q4: [],
                     q5: [],
@@ -337,7 +338,7 @@
                     authority: ''
                 });
 
-                // Google Form Entry IDs Mapping - CORRECTED for the NEW Form
+                // Google Form Entry IDs Mapping - Updated for the new form source
                 const entryIds = {
                     q1: 'entry.1227769259',
                     q2: 'entry.607908795',
@@ -359,9 +360,9 @@
 
                 // Options Data - Text Must Match Google Form Exactly
                 const options = {
-                    q1: ["專案規劃或執行", "活動籌備或執行", "跨部門協作", "對外窗口（客戶、合作夥伴、廠商）", "行政或支援性工作", "以上皆非"],
-                    q2: ["整理散落在不同地方的資訊（文件、訊息、表單）", "回覆重複性問題或進度詢問", "協助他人確認目前進度或狀態", "手動更新名單、狀態或任務進度", "在多個工具或系統之間來回切換", "幾乎沒有上述狀況"],
-                    q3: ["彙整報名、回覆或確認資料", "整理會議紀錄、成果或回饋", "製作對內或對外的回報資料", "追蹤未完成或延後事項", "這些事情常被拖延處理", "幾乎沒有這類工作"],
+                    q1: ["行政 / 支援（資料、流程、聯繫、收尾）", "業務 / 對外窗口（客戶、合作夥伴）", "行銷 / 內容與曝光（素材、文案、成效）", "PM / 統籌（時程、分工、進度）", "以上皆非"],
+                    q2: ["整理散落在不同地方的資訊（文件、訊息、表單）", "回覆重複性問題或進度詢問", "反覆確認進度/版本/誰做了什麼", "手動更新名單/狀態/任務進度", "為不同對象反覆改寫/重做內容（文案、簡報、說法、版本）", "幾乎沒有上述狀況"],
+                    q3: ["彙整報名、回覆或確認資料", "整理會議紀錄、成果或回饋", "製作對內或對外的回報資料", "追蹤未完成或延後事項", "幾乎沒有這類工作"],
                     q4: ["自己加班或硬做完成", "開更多會議或群組對齊", "使用 Excel / Google Sheet 手動整理", "使用多個工具，但流程零散", "我目前有一套算順的方式"],
                     q5: ["一般對話型 AI（如 ChatGPT、Claude、Gemini，用來問問題、寫文字、整理內容）", "圖像／內容產出型 AI（如 Midjourney、ChatGPT 生圖、Gamma、NotebookLM、Google 文件或簡報的 AI 功能）", "會議或錄音整理工具（如 Seameet、Otter、Plaud）", "整合其他應用程式的 AI 工具，如：Notion AI、Canva AI", "自動化或流程工具（如 n8n、Make.com、Google Apps Script，用來串接表單、Email、資料表或系統流程）", "曾嘗試「做出自己的 AI 工具或系統」（例如使用 Google AI Studio、Lovable、Replit，或嘗試用 AI API、no-code / low-code 工具做網站、系統或 App）", "公司內部或客製化 AI 工具", "目前尚未在工作中實際使用 AI"],
                     q6: ["撰寫或整理文件（信件、簡報、企劃）", "會議前後（會前準備、會後摘要、追蹤事項）", "專案或活動規劃（任務拆解、時程、分工）", "資訊整理與彙整（名單、回饋、資料分類）", "對外溝通內容（公告、說明、回覆）", "只是偶爾嘗試，尚未固定用在工作"],
@@ -391,7 +392,7 @@
                     // 2. Add Required Hidden Fields for Validation
                     formData.append('fvv', '1');
                     formData.append('pageHistory', '0');
-                    formData.append('fbzx', '-1420243633943161283'); // NEW Token
+                    formData.append('fbzx', '8139933877735877239'); // NEW Token
 
                     // NEW Form URL
                     const GOOGLE_FORM_URL = 'https://docs.google.com/forms/u/0/d/e/1FAIpQLSfQlGoI0_a_I4zrVEReSNcK74K3xFbB3PikwqgNUpjZOtT1uA/formResponse';
