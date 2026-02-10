@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,9 +7,7 @@
     <!-- Google Fonts: Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
     <!-- Vue.js -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <!-- Tailwind CSS -->
@@ -43,69 +40,48 @@
     <style>
         body {
             background-color: #F5F5F0;
-            background-image:
+            background-image: 
                 radial-gradient(circle at 10% 20%, rgba(194, 126, 126, 0.08) 0%, transparent 20%),
                 radial-gradient(circle at 90% 80%, rgba(109, 130, 153, 0.08) 0%, transparent 20%);
         }
-
+        
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
-
         ::-webkit-scrollbar-track {
-            background: #F5F5F0;
+            background: #F5F5F0; 
         }
-
         ::-webkit-scrollbar-thumb {
-            background: #DBCBB9;
+            background: #DBCBB9; 
             border-radius: 4px;
         }
-
         ::-webkit-scrollbar-thumb:hover {
-            background: #8F9E9D;
+            background: #8F9E9D; 
         }
 
-        /* Checkbox/Radio Custom Styles */
-        input[type="checkbox"],
-        input[type="radio"] {
-            accent-color: #8F9E9D;
-            width: 1.2rem;
-            height: 1.2rem;
-            margin-right: 0.5rem;
-            cursor: pointer;
-        }
+        /* Checkbox/Radio Custom Styles - Logic handled in Vue now */
     </style>
 </head>
-
 <body class="text-morandi-text min-h-screen relative overflow-x-hidden">
 
     <!-- Decorative Background Elements -->
     <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <div
-            class="absolute top-[-5%] left-[-5%] w-64 h-64 bg-morandi-secondary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse">
-        </div>
-        <div
-            class="absolute top-[20%] right-[-10%] w-96 h-96 bg-morandi-accent rounded-full mix-blend-multiply filter blur-3xl opacity-20">
-        </div>
-        <div
-            class="absolute bottom-[-10%] left-[20%] w-80 h-80 bg-morandi-yellow rounded-full mix-blend-multiply filter blur-3xl opacity-20">
-        </div>
+        <div class="absolute top-[-5%] left-[-5%] w-64 h-64 bg-morandi-secondary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+        <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-morandi-accent rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+        <div class="absolute bottom-[-10%] left-[20%] w-80 h-80 bg-morandi-yellow rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
     </div>
 
     <div id="app" class="relative z-10 py-12 px-4 sm:px-6 lg:px-8">
-
+        
         <div class="max-w-3xl mx-auto">
-
+            
             <!-- Header Card -->
-            <div
-                class="bg-white rounded-3xl shadow-sm border border-morandi-sand/30 p-8 mb-8 text-center relative overflow-hidden">
-                <div
-                    class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-morandi-accent via-morandi-primary to-morandi-secondary">
-                </div>
+            <div class="bg-white rounded-3xl shadow-sm border border-morandi-sand/30 p-8 mb-8 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-morandi-accent via-morandi-primary to-morandi-secondary"></div>
                 <h1 class="text-3xl font-bold text-morandi-text mb-2 tracking-wide font-sans">【課前問卷】AI 數位賦能</h1>
                 <h2 class="text-xl text-morandi-primary font-medium mb-6">Vibe Coding 量身打造業務行政自動化</h2>
-
+                
                 <div class="text-left text-sm text-gray-600 bg-morandi-bg/50 p-6 rounded-xl leading-relaxed">
                     <p class="mb-2">大家好，感謝大家報名本次的 AI 課程。</p>
                     <p class="mb-2">這份問卷的目的在了解目前你在工作中使用 AI 與自動化的實際狀況。我們將依據您的回答，調整課程節奏與教學案例，讓內容更貼近您的工作需求。</p>
@@ -115,7 +91,7 @@
 
             <!-- Form Start -->
             <form @submit.prevent="submitForm" v-if="!submitted">
-
+                
                 <!-- Section 1: Work Context -->
                 <div class="mb-8">
                     <h3 class="flex items-center text-lg font-bold text-morandi-accent mb-4 px-2">
@@ -123,13 +99,27 @@
                         PART 1｜目前的工作與專案情境
                     </h3>
 
-                    <question-card v-model="form.q1" type="checkbox" :options="options.q1"
-                        question="Q1. 在你最近參與的專案或活動中，你「最主要」扮演的角色是？（可複選）" required></question-card>
-                    <!-- Q2 is now Radio (Single Choice) -->
-                    <question-card v-model="form.q2" type="radio" :options="options.q2"
-                        question="Q2. 在專案/活動進行期間，以下哪些事情最耗時？" required></question-card>
-                    <question-card v-model="form.q3" type="checkbox" :options="options.q3"
-                        question="Q3. 在專案或活動「開始前」或「結束後」，你實際需要親自處理或負責追蹤哪些額外工作？（可複選）" required></question-card>
+                    <question-card v-model="form.q1" type="checkbox" :options="options.q1" question="Q1. 在你最近參與的專案或活動中，你「最主要」扮演的角色是？（可複選）" required></question-card>
+                    
+                    <!-- Q2 with Description & Radio -->
+                    <question-card 
+                        v-model="form.q2" 
+                        type="radio" 
+                        :options="options.q2" 
+                        question="Q2. 在專案/活動進行期間，以下哪些事情最耗時？" 
+                        description="請以「你在最近一次專案中最主要扮演的角色」來回答"
+                        required
+                    ></question-card>
+
+                    <!-- Q3 with Description -->
+                    <question-card 
+                        v-model="form.q3" 
+                        type="checkbox" 
+                        :options="options.q3" 
+                        question="Q3. 在專案或活動「開始前」或「結束後」，你實際需要親自處理或負責追蹤哪些額外工作？（可複選）" 
+                        description="請以「你在最近一次專案中最主要扮演的角色」來回答"
+                        required
+                    ></question-card>
                 </div>
 
                 <!-- Section 2: Coping Strategies -->
@@ -138,8 +128,7 @@
                         <span class="w-2 h-8 bg-morandi-secondary rounded-full mr-3"></span>
                         PART 2｜目前的應對方式
                     </h3>
-                    <question-card v-model="form.q4" type="checkbox" :options="options.q4"
-                        question="Q4. 當事情變多、變亂時，你目前通常怎麼撐過去？（可複選）" required></question-card>
+                    <question-card v-model="form.q4" type="checkbox" :options="options.q4" question="Q4. 當事情變多、變亂時，你目前通常怎麼撐過去？（可複選）" required></question-card>
                 </div>
 
                 <!-- Section 3: AI Usage -->
@@ -148,16 +137,11 @@
                         <span class="w-2 h-8 bg-morandi-primary rounded-full mr-3"></span>
                         PART 3｜你現在怎麼用 AI 工具
                     </h3>
-                    <question-card v-model="form.q5" type="checkbox" :options="options.q5"
-                        question="Q5. 你目前在工作中實際使用過哪些 AI 工具？（可複選）" required></question-card>
-                    <question-card v-model="form.q6" type="checkbox" :options="options.q6"
-                        question="Q6. 你通常在以下哪些工作情境中使用 AI？（可複選）" required></question-card>
-                    <question-card v-model="form.q7" type="radio" :options="options.q7"
-                        question="Q7. AI 目前在你的實際工作流程中，通常出現在哪個位置？" required></question-card>
-                    <question-card v-model="form.q8" type="radio" :options="options.q8"
-                        question="Q8. 以下哪一個描述最接近你目前使用 AI 的方式？（單選）" required></question-card>
-                    <question-card v-model="form.q9" type="checkbox" :options="options.q9"
-                        question="Q9. 你是否曾有以下行為？（可複選）" required></question-card>
+                    <question-card v-model="form.q5" type="checkbox" :options="options.q5" question="Q5. 你目前在工作中實際使用過哪些 AI 工具？（可複選）" required></question-card>
+                    <question-card v-model="form.q6" type="checkbox" :options="options.q6" question="Q6. 你通常在以下哪些工作情境中使用 AI？（可複選）" required></question-card>
+                    <question-card v-model="form.q7" type="radio" :options="options.q7" question="Q7. AI 目前在你的實際工作流程中，通常出現在哪個位置？" required></question-card>
+                    <question-card v-model="form.q8" type="radio" :options="options.q8" question="Q8. 以下哪一個描述最接近你目前使用 AI 的方式？（單選）" required></question-card>
+                    <question-card v-model="form.q9" type="checkbox" :options="options.q9" question="Q9. 你是否曾有以下行為？（可複選）" required></question-card>
                 </div>
 
                 <!-- Section 4: Difficulties -->
@@ -166,19 +150,21 @@
                         <span class="w-2 h-8 bg-gray-600 rounded-full mr-3"></span>
                         PART 4｜使用 AI 工具上的困難
                     </h3>
-                    <question-card v-model="form.q10" type="checkbox" :options="options.q10"
-                        question="Q10. 在實際使用 AI 工具時，你最常遇到哪些困擾？（可複選）" required></question-card>
+                    <question-card v-model="form.q10" type="checkbox" :options="options.q10" question="Q10. 在實際使用 AI 工具時，你最常遇到哪些困擾？（可複選）" required></question-card>
 
                     <!-- Q11 Textarea -->
-                    <div
-                        class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6 transition-all hover:shadow-md">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6 transition-all hover:shadow-md">
                         <label class="block text-base font-bold text-morandi-text mb-2">
                             Q11. 請簡述一個「最近一次」你使用 AI 卡關的實際情境 <span class="text-red-400">*</span>
                         </label>
                         <p class="text-sm text-gray-500 mb-4">請從事情發生 → 到你完成為止，描述中間經過哪些工具或步驟。你在哪一步最卡或最不爽？</p>
-                        <textarea v-model="form.q11" rows="4" required
+                        <textarea 
+                            v-model="form.q11" 
+                            rows="4" 
+                            required
                             class="w-full p-3 bg-morandi-bg/30 border border-morandi-sand rounded-xl focus:ring-2 focus:ring-morandi-primary focus:border-transparent outline-none transition-all resize-none text-gray-700"
-                            placeholder="例如：我要寫一個活動文案，但 AI 寫出來的語氣太像機器人，我反覆改了指令三次還是不行，最後只好自己重寫..."></textarea>
+                            placeholder="例如：我要寫一個活動文案，但 AI 寫出來的語氣太像機器人，我反覆改了指令三次還是不行，最後只好自己重寫..."
+                        ></textarea>
                     </div>
                 </div>
 
@@ -191,72 +177,56 @@
 
                     <div class="grid grid-cols-1 gap-6">
                         <!-- Name -->
-                        <div
-                            class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition-all hover:shadow-md">
-                            <label class="block text-base font-bold text-morandi-text mb-2">姓名 <span
-                                    class="text-red-400">*</span></label>
-                            <input type="text" v-model="form.name" required
-                                class="w-full p-3 bg-morandi-bg/30 border border-morandi-sand rounded-xl focus:ring-2 focus:ring-morandi-primary outline-none">
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition-all hover:shadow-md">
+                            <label class="block text-base font-bold text-morandi-text mb-2">姓名 <span class="text-red-400">*</span></label>
+                            <input type="text" v-model="form.name" required class="w-full p-3 bg-morandi-bg/30 border border-morandi-sand rounded-xl focus:ring-2 focus:ring-morandi-primary outline-none">
                         </div>
 
                         <!-- Email -->
-                        <div
-                            class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition-all hover:shadow-md">
-                            <label class="block text-base font-bold text-morandi-text mb-2">聯繫用 Email <span
-                                    class="text-red-400">*</span></label>
-                            <input type="email" v-model="form.email" required
-                                class="w-full p-3 bg-morandi-bg/30 border border-morandi-sand rounded-xl focus:ring-2 focus:ring-morandi-primary outline-none">
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition-all hover:shadow-md">
+                            <label class="block text-base font-bold text-morandi-text mb-2">聯繫用 Email <span class="text-red-400">*</span></label>
+                            <input type="email" v-model="form.email" required class="w-full p-3 bg-morandi-bg/30 border border-morandi-sand rounded-xl focus:ring-2 focus:ring-morandi-primary outline-none">
                         </div>
 
                         <!-- Job Title -->
-                        <div
-                            class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition-all hover:shadow-md">
-                            <label class="block text-base font-bold text-morandi-text mb-2">職稱／目前主要的工作角色 <span
-                                    class="text-red-400">*</span></label>
-                            <input type="text" v-model="form.job" required
-                                class="w-full p-3 bg-morandi-bg/30 border border-morandi-sand rounded-xl focus:ring-2 focus:ring-morandi-primary outline-none">
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition-all hover:shadow-md">
+                            <label class="block text-base font-bold text-morandi-text mb-2">職稱／目前主要的工作角色 <span class="text-red-400">*</span></label>
+                            <input type="text" v-model="form.job" required class="w-full p-3 bg-morandi-bg/30 border border-morandi-sand rounded-xl focus:ring-2 focus:ring-morandi-primary outline-none">
                         </div>
 
                         <!-- Responsibility -->
-                        <question-card v-model="form.responsibility" type="checkbox" :options="options.responsibility"
-                            question="在專案或活動中，你通常對哪些事情負責？（可複選）" required></question-card>
+                        <question-card v-model="form.responsibility" type="checkbox" :options="options.responsibility" question="在專案或活動中，你通常對哪些事情負責？（可複選）" required></question-card>
 
                         <!-- Authority -->
-                        <question-card v-model="form.authority" type="radio" :options="options.authority"
-                            question="當現有流程或工具不順時，你通常能做到的程度是？" required></question-card>
+                        <question-card v-model="form.authority" type="radio" :options="options.authority" question="當現有流程或工具不順時，你通常能做到的程度是？" required></question-card>
                     </div>
                 </div>
 
                 <!-- Submit Button -->
                 <div class="flex justify-center mt-12 mb-16">
-                    <button type="submit" :disabled="isSubmitting"
-                        class="group relative w-full sm:w-2/3 py-4 bg-morandi-primary text-white text-lg font-bold rounded-full shadow-lg hover:shadow-xl hover:bg-opacity-90 transition-all duration-300 transform hover:-translate-y-1 disabled:opacity-70 disabled:cursor-not-allowed overflow-hidden">
+                    <button 
+                        type="submit" 
+                        :disabled="isSubmitting"
+                        class="group relative w-full sm:w-2/3 py-4 bg-morandi-primary text-white text-lg font-bold rounded-full shadow-lg hover:shadow-xl hover:bg-opacity-90 transition-all duration-300 transform hover:-translate-y-1 disabled:opacity-70 disabled:cursor-not-allowed overflow-hidden"
+                    >
                         <span class="relative z-10 flex items-center justify-center">
                             <span v-if="isSubmitting" class="mr-2 animate-spin">
-                                <svg class="h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
-                                        stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor"
-                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-                                    </path>
+                                <svg class="h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
                             </span>
                             {{ isSubmitting ? '資料傳送中...' : '送出問卷' }}
                         </span>
-                        <div
-                            class="absolute top-0 left-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity">
-                        </div>
+                        <div class="absolute top-0 left-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity"></div>
                     </button>
                 </div>
 
             </form>
 
             <!-- Success Message -->
-            <div v-else
-                class="min-h-[50vh] flex flex-col items-center justify-center text-center p-8 bg-white rounded-3xl shadow-sm border border-morandi-sand/30 animate-fade-in-up">
-                <div
-                    class="w-20 h-20 bg-morandi-primary/20 text-morandi-primary rounded-full flex items-center justify-center mb-6">
+            <div v-else class="min-h-[50vh] flex flex-col items-center justify-center text-center p-8 bg-white rounded-3xl shadow-sm border border-morandi-sand/30 animate-fade-in-up">
+                <div class="w-20 h-20 bg-morandi-primary/20 text-morandi-primary rounded-full flex items-center justify-center mb-6">
                     <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                     </svg>
@@ -279,9 +249,12 @@
     <!-- Vue Component Template for Question Card -->
     <script type="text/x-template" id="question-card-template">
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6 transition-all hover:shadow-md group">
-            <label class="block text-base font-bold text-morandi-text mb-4">
+            <label class="block text-base font-bold text-morandi-text mb-2">
                 {{ question }} <span v-if="required" class="text-red-400">*</span>
             </label>
+            <p v-if="description" class="text-sm text-gray-500 mb-4">{{ description }}</p>
+            <div v-else class="mb-4"></div> <!-- Spacing if no description -->
+            
             <div class="space-y-3">
                 <div 
                     v-for="(opt, index) in options" 
@@ -321,7 +294,7 @@
                 // Form Data State
                 const form = reactive({
                     q1: [],
-                    q2: '', // Changed to String for Radio Button
+                    q2: '', // Radio: String
                     q3: [],
                     q4: [],
                     q5: [],
@@ -376,9 +349,9 @@
 
                 const submitForm = async () => {
                     isSubmitting.value = true;
-
+                    
                     const formData = new FormData();
-
+                    
                     // 1. Add Entry Fields
                     for (const [key, value] of Object.entries(form)) {
                         const entryId = entryIds[key];
@@ -403,7 +376,7 @@
                             mode: 'no-cors',
                             body: formData
                         });
-
+                        
                         submitted.value = true;
                         window.scrollTo(0, 0);
                     } catch (error) {
@@ -439,6 +412,7 @@
                 type: String,
                 options: Array,
                 question: String,
+                description: String,
                 required: Boolean
             },
             emits: ['update:modelValue'],
@@ -471,5 +445,4 @@
         app.mount('#app');
     </script>
 </body>
-
 </html>
