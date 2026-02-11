@@ -59,8 +59,6 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #8F9E9D; 
         }
-
-        /* Checkbox/Radio Custom Styles - Logic handled in Vue now */
     </style>
 </head>
 <body class="text-morandi-text min-h-screen relative overflow-x-hidden">
@@ -101,7 +99,7 @@
 
                     <question-card v-model="form.q1" type="checkbox" :options="options.q1" question="Q1. 在你最近參與的專案或活動中，你「最主要」扮演的角色是？（可複選）" required></question-card>
                     
-                    <!-- Q2 with Description & Radio -->
+                    <!-- Q2: Radio Button (Single Choice) with Description -->
                     <question-card 
                         v-model="form.q2" 
                         type="radio" 
@@ -111,7 +109,7 @@
                         required
                     ></question-card>
 
-                    <!-- Q3 with Description -->
+                    <!-- Q3: Checkbox -->
                     <question-card 
                         v-model="form.q3" 
                         type="checkbox" 
@@ -182,11 +180,7 @@
                             <input type="text" v-model="form.name" required class="w-full p-3 bg-morandi-bg/30 border border-morandi-sand rounded-xl focus:ring-2 focus:ring-morandi-primary outline-none">
                         </div>
 
-                        <!-- Email -->
-                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition-all hover:shadow-md">
-                            <label class="block text-base font-bold text-morandi-text mb-2">聯繫用 Email <span class="text-red-400">*</span></label>
-                            <input type="email" v-model="form.email" required class="w-full p-3 bg-morandi-bg/30 border border-morandi-sand rounded-xl focus:ring-2 focus:ring-morandi-primary outline-none">
-                        </div>
+                        <!-- REMOVED Email Field -->
 
                         <!-- Job Title -->
                         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition-all hover:shadow-md">
@@ -305,13 +299,13 @@
                     q10: [],
                     q11: '',
                     name: '',
-                    email: '',
+                    // email removed
                     job: '',
                     responsibility: [],
                     authority: ''
                 });
 
-                // Google Form Entry IDs Mapping - Updated for the new form source
+                // Google Form Entry IDs Mapping - CORRECTED for the latest form (1FAIpQLSfQlGoI0...)
                 const entryIds = {
                     q1: 'entry.1227769259',
                     q2: 'entry.607908795',
@@ -325,13 +319,13 @@
                     q10: 'entry.658630357',
                     q11: 'entry.1620042568',
                     name: 'entry.215724621',
-                    email: 'entry.1544346016',
+                    // email removed
                     job: 'entry.1942071626',
                     responsibility: 'entry.595258548',
                     authority: 'entry.1325753277'
                 };
 
-                // Options Data - Text Must Match Google Form Exactly
+                // Options Data - Text Must Match Google Form Exactly (Updated Q2/Q3 text)
                 const options = {
                     q1: ["行政 / 支援（資料、流程、聯繫、收尾）", "業務 / 對外窗口（客戶、合作夥伴）", "行銷 / 內容與曝光（素材、文案、成效）", "PM / 統籌（時程、分工、進度）", "以上皆非"],
                     q2: ["整理散落在不同地方的資訊（文件、訊息、表單）", "回覆重複性問題或進度詢問", "反覆確認進度/版本/誰做了什麼", "手動更新名單/狀態/任務進度", "為不同對象反覆改寫/重做內容（文案、簡報、說法、版本）", "幾乎沒有上述狀況"],
@@ -365,7 +359,7 @@
                     // 2. Add Required Hidden Fields for Validation
                     formData.append('fvv', '1');
                     formData.append('pageHistory', '0');
-                    formData.append('fbzx', '8139933877735877239'); // NEW Token
+                    formData.append('fbzx', '8139933877735877239'); // Correct Token for the new form
 
                     // NEW Form URL
                     const GOOGLE_FORM_URL = 'https://docs.google.com/forms/u/0/d/e/1FAIpQLSfQlGoI0_a_I4zrVEReSNcK74K3xFbB3PikwqgNUpjZOtT1uA/formResponse';
